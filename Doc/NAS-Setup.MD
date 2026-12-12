@@ -48,28 +48,19 @@ Then moved **AGNB_NAS1** from **Computers** into **Servers** (right-click the co
  
 # Installing the File Server Roles
  
-**Path:** `Server Manager > Add Roles and Features > Server Roles > File and Storage Services`
- 
-Expanding **File and Storage Services** shows that **Storage Services** is already installed. The file server pieces are under **File and iSCSI Services**.
- 
-<img src="/Images/NASSetup1.png" width="600" alt="Select server roles page showing File and Storage Services">
- 
 ## Roles Selected
  
 - **File Server:** required. This is the role that allows SMB file shares.
 - **DFS Namespaces:** gives users one friendly path (like `\\AGNB.lab\Shares`) that can point to shares on any server, so a share can move later without changing anyone's drive mappings.
 - **DFS Replication:** keeps folders in sync between two or more servers. It does nothing with a single file server, so it is only here for later.
- 
-<img src="/Images/NASSetup2.png" width="600" alt="File Server, DFS Namespaces, and DFS Replication selected">
- 
 - **File Server Resource Manager:** adds folder quotas, file screening (blocking file types), and storage reports.
 - Clicked **Add Features** on the popup to install the management tools, then **Next** through Features and **Install**.
+
+<img src="/Images/NAS1_Setup5.png" width="600" alt="File Server, DFS Namespaces, and DFS Replication selected">
  
-<img src="/Images/NAS1_Setup3.png" width="600" alt="File Server Resource Manager also selected">
+The installation succeeded on `AGNB_NAS1.AGNB.lab`, with the DFS Management Tools and File Server Resource Manager Tools added.
  
-The installation succeeded on `AGNB_NAS1.AGNB.lab`, with the DFS Management Tools and File Server Resource Manager Tools added. No reboot was needed.
- 
-<img src="/Images/NAS1_Setup4.png" width="600" alt="Installation progress showing the roles installed successfully">
+<img src="/Images/NAS1_Setup6.png" width="600" alt="Installation progress showing the roles installed successfully">
  
 ---
  
@@ -143,12 +134,6 @@ If the disk has not been initialized yet, the wizard offers to bring it online a
 The wizard finished with every step completed.
  
 <img src="/Images/NASSetup13.png" width="600" alt="New Volume Wizard completed successfully">
- 
-The same setup from PowerShell:
- 
-```powershell
-Get-Disk | Where-Object PartitionStyle -eq 'RAW' | Initialize-Disk -PartitionStyle GPT -PassThru | New-Partition -AssignDriveLetter -UseMaximumSize | Format-Volume -FileSystem NTFS -NewFileSystemLabel "Data"
-```
  
 ## Checking the Drive Letter
  
