@@ -5,12 +5,8 @@
 **Path:** `VirtualBox > Machine > New`
  
 - **VM Name:** `AGNB_NAS1`
-- **ISO Image:** the Windows Server 2025 evaluation ISO
-  - VirtualBox detects the edition as `Windows Server 2025 Standard Evaluation`.
-- **OS Version:** `Windows Server 2022 (64-bit)`
-  - This is the closest version VirtualBox lists, and it only sets default VM settings.
-- **Proceed with Unattended Installation:** unticked
-  - I ran the Windows installer myself.
+- **OS Version:** `Windows Server 2025`
+
  
 <img src="/Images/NAS1_Setup1.png" width="600" alt="New Virtual Machine window for AGNB_NAS1">
  
