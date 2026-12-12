@@ -28,19 +28,14 @@ Before joining, the server's DNS has to point at the DC (`10.0.2.10`), since tha
  
 ---
  
-# Moving the Server to the Servers OU
- 
-A newly joined computer lands in the default **Computers** container. That is a container, not an OU, so GPOs cannot be linked to it. A dedicated OU for servers allows server-only policies later.
- 
-**Path:** `Active Directory Users and Computers > right-click AGNB.lab > New > Organizational Unit`
- 
+# Moving the Server to the Servers OU 
 - **Name:** `Servers`
 - **Protect container from accidental deletion:** ticked
   - Stops the OU from being deleted by mistake.
  
 <img src="/Images/NAS1_Setup3.png" width="600" alt="New Object - Organizational Unit window creating the Servers OU">
  
-Then moved **AGNB_NAS1** from **Computers** into **Servers** (right-click the computer, **Move**).
+Then moved **AGNB_NAS1** from **Computers** into **Servers**.
  
 <img src="/Images/NAS1_Setup4.png" width="600" alt="Servers OU containing the AGNB_NAS1 computer account">
  
@@ -81,9 +76,7 @@ The VM has to be powered off first.
 <img src="/Images/NASSetup4.png" width="600" alt="Create Virtual Hard Disk dialog">
  
 - **Name:** `AGNB_NAS1_data.vdi`
-  - Renamed so it is easy to tell apart from the OS disk, `AGNB_NAS1.vdi`.
 - **Size:** `30 GB`
-  - Plenty for a lab.
  
 <img src="/Images/NASSetup5.png" width="600" alt="Virtual disk named AGNB_NAS1_data at 30 GB">
  
@@ -97,7 +90,6 @@ Once chosen, the new disk shows under the SATA controller next to the OS disk an
  
 Disk 1 shows as 30 GB with the partition **Unknown**, meaning it has not been initialized.
  
-- Initializing asks for confirmation because it erases the disk. That is safe here, since the disk is new and empty.
 - The disk is initialized as **GPT**.
  
 <img src="/Images/NASSetup7.png" width="600" alt="Initialize Disk warning in Server Manager">
@@ -167,7 +159,6 @@ This share holds every user's home folder. The parent folder is `E:\Share\Users`
  
 - **Everyone:** `Full Control`
 - The share permissions are left open on purpose. NTFS permissions on the folder do the real access control.
-- The most restrictive of the share and NTFS permissions always wins.
  
 <img src="/Images/NASSetup15.png" width="600" alt="Share permissions with Everyone set to Full Control">
  
